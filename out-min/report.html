@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>pymlsec report</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 32px;
+    color: #222;
+}
+h1, h2 {
+    margin-top: 24px;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 12px;
+    margin-bottom: 24px;
+}
+th, td {
+    border: 1px solid #d0d7de;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 13px;
+}
+th {
+    background: #f3f4f6;
+}
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 16px 0 24px 0;
+}
+.card {
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    padding: 12px;
+    background: #fafafa;
+}
+.card .label {
+    font-size: 12px;
+    color: #666;
+}
+.card .value {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+.sev {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px;
+}
+.sev.critical { background: #7f1d1d; color: #fff; }
+.sev.high { background: #b91c1c; color: #fff; }
+.sev.medium { background: #f59e0b; color: #111; }
+.sev.low { background: #10b981; color: #fff; }
+.sev.unknown { background: #9ca3af; color: #fff; }
+small.muted {
+    color: #666;
+}
+</style>
+</head>
+<body>
+    <h1>pymlsec report</h1>
+    <small class="muted">Generated: 2026-04-13 14:37:12 UTC</small>
+
+    <div class="summary">
+        <div class="card">
+            <div class="label">Packages</div>
+            <div class="value">8</div>
+        </div>
+        <div class="card">
+            <div class="label">Vulnerabilities</div>
+            <div class="value">6</div>
+        </div>
+        <div class="card">
+            <div class="label">Max severity</div>
+            <div class="value">medium</div>
+        </div>
+        <div class="card">
+            <div class="label">Max CVSS</div>
+            <div class="value">5.6</div>
+        </div>
+        <div class="card">
+            <div class="label">Unknown licenses</div>
+            <div class="value">1</div>
+        </div>
+        <div class="card">
+            <div class="label">High-risk licenses</div>
+            <div class="value">0</div>
+        </div>
+    </div>
+
+    
+        <h2>Runtime info</h2>
+        <table>
+            <tr><th>Key</th><th>Value</th></tr>
+            <tr><td>mode</td><td>env</td></tr><tr><td>bdu_status</td><td>ok</td></tr><tr><td>bdu_error</td><td>None</td></tr><tr><td>bdu_hits</td><td>5</td></tr><tr><td>sources_enabled</td><td>[&#x27;OSV&#x27;, &#x27;GHA&#x27;, &#x27;NVD&#x27;, &#x27;BDU&#x27;]</td></tr>
+        </table>
+        
+
+    <h2>Vulnerabilities</h2>
+    <table>
+        <tr>
+            <th>Package</th>
+            <th>Version</th>
+            <th>Severity</th>
+            <th>CVSS</th>
+            <th>Sources</th>
+            <th>IDs</th>
+            <th>Summary</th>
+        </tr>
+        
+            <tr>
+                <td>requests</td>
+                <td>2.31.0</td>
+                <td><span class="sev medium">medium</span></td>
+                <td>5.6</td>
+                <td>BDU, GHA, NVD, OSV</td>
+                <td>BDU:2024-35195, CVE-2024-35195, GHSA-9wx4-h78v-vm56</td>
+                <td>Requests `Session` object does not verify requests after making first request with verify=False</td>
+            </tr>
+            
+            <tr>
+                <td>Jinja2</td>
+                <td>3.1.4</td>
+                <td><span class="sev medium">medium</span></td>
+                <td>5.4</td>
+                <td>BDU, GHA, NVD, OSV</td>
+                <td>BDU:2025-27516, CVE-2025-27516, GHSA-cpwx-vrp4-4pq7</td>
+                <td>Jinja2 vulnerable to sandbox breakout through attr filter selecting format method</td>
+            </tr>
+            
+            <tr>
+                <td>Jinja2</td>
+                <td>3.1.4</td>
+                <td><span class="sev medium">medium</span></td>
+                <td>5.4</td>
+                <td>BDU, NVD, OSV</td>
+                <td>BDU:2024-56201, CVE-2024-56201, GHSA-gmj6-6f8f-6699</td>
+                <td>Jinja has a sandbox breakout through malicious filenames</td>
+            </tr>
+            
+            <tr>
+                <td>Jinja2</td>
+                <td>3.1.4</td>
+                <td><span class="sev medium">medium</span></td>
+                <td>5.4</td>
+                <td>BDU, NVD, OSV</td>
+                <td>BDU:2024-56326, CVE-2024-56326, GHSA-q2x7-8rv6-6q7h</td>
+                <td>Jinja has a sandbox breakout through indirect reference to format method</td>
+            </tr>
+            
+            <tr>
+                <td>requests</td>
+                <td>2.31.0</td>
+                <td><span class="sev medium">medium</span></td>
+                <td>5.3</td>
+                <td>BDU, GHA, NVD, OSV</td>
+                <td>BDU:2024-47081, CVE-2024-47081, GHSA-9hjg-9r4m-mvj7</td>
+                <td>Requests vulnerable to .netrc credentials leak via malicious URLs</td>
+            </tr>
+            
+            <tr>
+                <td>requests</td>
+                <td>2.31.0</td>
+                <td><span class="sev medium">medium</span></td>
+                <td>4.4</td>
+                <td>GHA, NVD, OSV</td>
+                <td>CVE-2026-25645, GHSA-gc5v-m9x4-r6x2</td>
+                <td>Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function</td>
+            </tr>
+            
+    </table>
+
+    <h2>Licenses</h2>
+    <table>
+        <tr>
+            <th>Package</th>
+            <th>Version</th>
+            <th>SPDX</th>
+            <th>Risk</th>
+            <th>Source</th>
+        </tr>
+        
+            <tr>
+                <td>MarkupSafe</td>
+                <td>3.0.3</td>
+                <td>BSD-3-Clause</td>
+                <td>low</td>
+                <td>metadata</td>
+            </tr>
+            
+            <tr>
+                <td>charset-normalizer</td>
+                <td>3.4.7</td>
+                <td>MIT</td>
+                <td>low</td>
+                <td>metadata</td>
+            </tr>
+            
+            <tr>
+                <td>idna</td>
+                <td>3.11</td>
+                <td>BSD-3-Clause</td>
+                <td>low</td>
+                <td>metadata</td>
+            </tr>
+            
+            <tr>
+                <td>pip</td>
+                <td>26.0.1</td>
+                <td>MIT</td>
+                <td>low</td>
+                <td>metadata</td>
+            </tr>
+            
+            <tr>
+                <td>requests</td>
+                <td>2.31.0</td>
+                <td>Apache-2.0</td>
+                <td>low</td>
+                <td>metadata</td>
+            </tr>
+            
+            <tr>
+                <td>urllib3</td>
+                <td>2.6.3</td>
+                <td>MIT</td>
+                <td>low</td>
+                <td>metadata</td>
+            </tr>
+            
+            <tr>
+                <td>certifi</td>
+                <td>2026.2.25</td>
+                <td>MPL-2.0</td>
+                <td>medium</td>
+                <td>metadata</td>
+            </tr>
+            
+            <tr>
+                <td>Jinja2</td>
+                <td>3.1.4</td>
+                <td></td>
+                <td>unknown</td>
+                <td>unknown</td>
+            </tr>
+            
+    </table>
+</body>
+</html>

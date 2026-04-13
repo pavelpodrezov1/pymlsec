@@ -1,0 +1,410 @@
+{
+  "tool": {
+    "name": "pymlsec"
+  },
+  "summary": {
+    "packages": 8,
+    "vulnerabilities": 6,
+    "max_severity": "medium",
+    "max_cvss": 5.6,
+    "licenses_unknown": 1,
+    "licenses_high_risk": 0
+  },
+  "meta": {
+    "mode": "env",
+    "bdu_status": "ok",
+    "bdu_error": null,
+    "bdu_hits": 5,
+    "sources_enabled": [
+      "OSV",
+      "GHA",
+      "NVD",
+      "BDU"
+    ]
+  },
+  "packages": [
+    {
+      "name": "certifi",
+      "version": "2026.2.25",
+      "summary": "Python package for providing Mozilla's CA Bundle."
+    },
+    {
+      "name": "idna",
+      "version": "3.11",
+      "summary": "Internationalized Domain Names in Applications (IDNA)"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.3",
+      "summary": "Safely add untrusted strings to HTML/XML markup."
+    },
+    {
+      "name": "pip",
+      "version": "26.0.1",
+      "summary": "The PyPA recommended tool for installing Python packages."
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.4",
+      "summary": "A very fast and expressive template engine."
+    },
+    {
+      "name": "urllib3",
+      "version": "2.6.3",
+      "summary": "HTTP library with thread-safe connection pooling, file post, and more."
+    },
+    {
+      "name": "requests",
+      "version": "2.31.0",
+      "summary": "Python HTTP for Humans."
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.7",
+      "summary": "The Real First Universal Charset Detector. Open, modern and actively maintained alternative to Chardet."
+    }
+  ],
+  "licenses": [
+    {
+      "package": "certifi",
+      "version": "2026.2.25",
+      "spdx": "MPL-2.0",
+      "risk": "medium",
+      "source": "metadata",
+      "raw": "MPL-2.0"
+    },
+    {
+      "package": "idna",
+      "version": "3.11",
+      "spdx": "BSD-3-Clause",
+      "risk": "low",
+      "source": "metadata",
+      "raw": "BSD-3-Clause"
+    },
+    {
+      "package": "MarkupSafe",
+      "version": "3.0.3",
+      "spdx": "BSD-3-Clause",
+      "risk": "low",
+      "source": "metadata",
+      "raw": "BSD-3-Clause"
+    },
+    {
+      "package": "pip",
+      "version": "26.0.1",
+      "spdx": "MIT",
+      "risk": "low",
+      "source": "metadata",
+      "raw": "MIT"
+    },
+    {
+      "package": "Jinja2",
+      "version": "3.1.4",
+      "spdx": null,
+      "risk": "unknown",
+      "source": "unknown",
+      "raw": null
+    },
+    {
+      "package": "urllib3",
+      "version": "2.6.3",
+      "spdx": "MIT",
+      "risk": "low",
+      "source": "metadata",
+      "raw": "MIT"
+    },
+    {
+      "package": "requests",
+      "version": "2.31.0",
+      "spdx": "Apache-2.0",
+      "risk": "low",
+      "source": "metadata",
+      "raw": "Apache 2.0"
+    },
+    {
+      "package": "charset-normalizer",
+      "version": "3.4.7",
+      "spdx": "MIT",
+      "risk": "low",
+      "source": "metadata",
+      "raw": "MIT"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "package": "Jinja2",
+      "version": "3.1.4",
+      "ids": [
+        "BDU:2025-27516",
+        "CVE-2025-27516",
+        "GHSA-cpwx-vrp4-4pq7"
+      ],
+      "severity": "medium",
+      "cvss": 5.4,
+      "sources": [
+        "BDU",
+        "GHA",
+        "NVD",
+        "OSV"
+      ],
+      "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
+      "references": [
+        "https://github.com/pallets/jinja",
+        "https://github.com/pallets/jinja/commit/90457bbf33b8662926ae65cdde4c4c32e756e403",
+        "https://github.com/pallets/jinja/security/advisories/GHSA-cpwx-vrp4-4pq7",
+        "https://lists.debian.org/debian-lts-announce/2025/04/msg00022.html",
+        "https://lists.debian.org/debian-lts-announce/2025/04/msg00045.html",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-27516"
+      ]
+    },
+    {
+      "package": "Jinja2",
+      "version": "3.1.4",
+      "ids": [
+        "BDU:2024-56201",
+        "CVE-2024-56201",
+        "GHSA-gmj6-6f8f-6699"
+      ],
+      "severity": "medium",
+      "cvss": 5.4,
+      "sources": [
+        "BDU",
+        "NVD",
+        "OSV"
+      ],
+      "summary": "Jinja has a sandbox breakout through malicious filenames",
+      "references": [
+        "https://github.com/pallets/jinja",
+        "https://github.com/pallets/jinja/commit/767b23617628419ae3709ccfb02f9602ae9fe51f",
+        "https://github.com/pallets/jinja/issues/1792",
+        "https://github.com/pallets/jinja/releases/tag/3.1.5",
+        "https://github.com/pallets/jinja/security/advisories/GHSA-gmj6-6f8f-6699",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-56201"
+      ]
+    },
+    {
+      "package": "Jinja2",
+      "version": "3.1.4",
+      "ids": [
+        "BDU:2024-56326",
+        "CVE-2024-56326",
+        "GHSA-q2x7-8rv6-6q7h"
+      ],
+      "severity": "medium",
+      "cvss": 5.4,
+      "sources": [
+        "BDU",
+        "NVD",
+        "OSV"
+      ],
+      "summary": "Jinja has a sandbox breakout through indirect reference to format method",
+      "references": [
+        "https://github.com/pallets/jinja",
+        "https://github.com/pallets/jinja/commit/48b0687e05a5466a91cd5812d604fa37ad0943b4",
+        "https://github.com/pallets/jinja/releases/tag/3.1.5",
+        "https://github.com/pallets/jinja/security/advisories/GHSA-q2x7-8rv6-6q7h",
+        "https://lists.debian.org/debian-lts-announce/2025/04/msg00022.html",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-56326"
+      ]
+    },
+    {
+      "package": "requests",
+      "version": "2.31.0",
+      "ids": [
+        "BDU:2024-47081",
+        "CVE-2024-47081",
+        "GHSA-9hjg-9r4m-mvj7"
+      ],
+      "severity": "medium",
+      "cvss": 5.3,
+      "sources": [
+        "BDU",
+        "GHA",
+        "NVD",
+        "OSV"
+      ],
+      "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+      "references": [
+        "http://seclists.org/fulldisclosure/2025/Jun/2",
+        "http://www.openwall.com/lists/oss-security/2025/06/03/11",
+        "http://www.openwall.com/lists/oss-security/2025/06/03/9",
+        "http://www.openwall.com/lists/oss-security/2025/06/04/1",
+        "http://www.openwall.com/lists/oss-security/2025/06/04/6",
+        "https://github.com/psf/requests",
+        "https://github.com/psf/requests/commit/96ba401c1296ab1dda74a2365ef36d88f7d144ef",
+        "https://github.com/psf/requests/pull/6965",
+        "https://github.com/psf/requests/security/advisories/GHSA-9hjg-9r4m-mvj7",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-47081",
+        "https://requests.readthedocs.io/en/latest/api/#requests.Session.trust_env",
+        "https://seclists.org/fulldisclosure/2025/Jun/2"
+      ]
+    },
+    {
+      "package": "requests",
+      "version": "2.31.0",
+      "ids": [
+        "BDU:2024-35195",
+        "CVE-2024-35195",
+        "GHSA-9wx4-h78v-vm56"
+      ],
+      "severity": "medium",
+      "cvss": 5.6,
+      "sources": [
+        "BDU",
+        "GHA",
+        "NVD",
+        "OSV"
+      ],
+      "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+      "references": [
+        "https://github.com/psf/requests",
+        "https://github.com/psf/requests/commit/a58d7f2ffb4d00b46dca2d70a3932a0b37e22fac",
+        "https://github.com/psf/requests/pull/6655",
+        "https://github.com/psf/requests/security/advisories/GHSA-9wx4-h78v-vm56",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/IYLSNK5TL46Q6XPRVMHVWS63MVJQOK4Q",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/IYLSNK5TL46Q6XPRVMHVWS63MVJQOK4Q/",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/N7WP6EYDSUOCOJYHDK5NX43PYZ4SNHGZ",
+        "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/N7WP6EYDSUOCOJYHDK5NX43PYZ4SNHGZ/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-35195"
+      ]
+    },
+    {
+      "package": "requests",
+      "version": "2.31.0",
+      "ids": [
+        "CVE-2026-25645",
+        "GHSA-gc5v-m9x4-r6x2"
+      ],
+      "severity": "medium",
+      "cvss": 4.4,
+      "sources": [
+        "GHA",
+        "NVD",
+        "OSV"
+      ],
+      "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+      "references": [
+        "https://github.com/psf/requests",
+        "https://github.com/psf/requests/commit/66d21cb07bd6255b1280291c4fafb71803cdb3b7",
+        "https://github.com/psf/requests/releases/tag/v2.33.0",
+        "https://github.com/psf/requests/security/advisories/GHSA-gc5v-m9x4-r6x2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-25645"
+      ]
+    }
+  ],
+  "sbom": {
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "serialNumber": "urn:uuid:be754a8d-6bf2-4fb1-9be7-61a4bd8ac485",
+    "version": 1,
+    "metadata": {
+      "timestamp": "2026-04-13T14:37:12Z",
+      "tools": [
+        {
+          "vendor": "pymlsec",
+          "name": "pymlsec",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "components": [
+      {
+        "type": "library",
+        "name": "certifi",
+        "version": "2026.2.25",
+        "purl": "pkg:pypi/certifi@2026.2.25",
+        "licenses": [
+          {
+            "license": {
+              "id": "MPL-2.0"
+            }
+          }
+        ]
+      },
+      {
+        "type": "library",
+        "name": "idna",
+        "version": "3.11",
+        "purl": "pkg:pypi/idna@3.11",
+        "licenses": [
+          {
+            "license": {
+              "id": "BSD-3-Clause"
+            }
+          }
+        ]
+      },
+      {
+        "type": "library",
+        "name": "MarkupSafe",
+        "version": "3.0.3",
+        "purl": "pkg:pypi/markupsafe@3.0.3",
+        "licenses": [
+          {
+            "license": {
+              "id": "BSD-3-Clause"
+            }
+          }
+        ]
+      },
+      {
+        "type": "library",
+        "name": "pip",
+        "version": "26.0.1",
+        "purl": "pkg:pypi/pip@26.0.1",
+        "licenses": [
+          {
+            "license": {
+              "id": "MIT"
+            }
+          }
+        ]
+      },
+      {
+        "type": "library",
+        "name": "Jinja2",
+        "version": "3.1.4",
+        "purl": "pkg:pypi/jinja2@3.1.4"
+      },
+      {
+        "type": "library",
+        "name": "urllib3",
+        "version": "2.6.3",
+        "purl": "pkg:pypi/urllib3@2.6.3",
+        "licenses": [
+          {
+            "license": {
+              "id": "MIT"
+            }
+          }
+        ]
+      },
+      {
+        "type": "library",
+        "name": "requests",
+        "version": "2.31.0",
+        "purl": "pkg:pypi/requests@2.31.0",
+        "licenses": [
+          {
+            "license": {
+              "id": "Apache-2.0"
+            }
+          }
+        ]
+      },
+      {
+        "type": "library",
+        "name": "charset-normalizer",
+        "version": "3.4.7",
+        "purl": "pkg:pypi/charset-normalizer@3.4.7",
+        "licenses": [
+          {
+            "license": {
+              "id": "MIT"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

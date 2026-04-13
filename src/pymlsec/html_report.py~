@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+from datetime import datetime
+from html import escape
+
+from .report import ScanResult, summarize
+
+
+def render_html(result: ScanResult) -> str:
+    s = summarize(result)
+
+    def row(v):
+        return f"""
+        <tr>
+            <td>{escape(v.package)}</td>
+            <td>{escape(str(v.version))}</td>
+            <td>{escape(v.severity)}</td>
+            <td>{escape(str(v.cvss))}</td>
+            <td>{escape(", ".join(v.sources))}</td>
+            <td>{escape(", ".join(v.ids))}</td>
+            <td>{escape(v.summary[:120])}</td>
+        </tr>
+        """
+
+    vuln_rows = "\n".join(row(v) for v in result.vulns)
+
+    license_rows = "\n".join(
+        f"<tr><td>{l.package}</td><td>{l.version}</td><td>{l.spdx}</td><td>{l.risk}</td></tr>"
+        for l in result.licenses
+    )
+
+    return f"""
+<html>
+<head>
+<meta charset="utf-8">
+<title>pymlsec report</title>
+<style>
+body {{ font-family: Arial; margin: 40px; }}
+h1 {{ color: #333; }}
+table {{ border-collapse: collapse; width: 100%; margin-bottom: 30px; }}
+th, td {{ border: 1px solid #ccc; padding: 6px; font-size: 12px; }}
+th {{ background: #eee; }}
+</style>
+</head>
+
+<body>
+
+<h1>pymlsec report</h1>
+<p><b>Date:</b> {datetime.utcnow()}</p>
+
+<h2>Summary</h2>
+<ul>
+<li>Packages: {s["packages"]}</li>
+<li>Vulnerabilities: {s["vulnerabilities"]}</li>
+<li>Max severity: {s["max_severity"]}</li>
+<li>Max CVSS: {s["max_cvss"]}</li>
+</ul>
+
+<h2>Vulnerabilities</h2>
+<table>
+<tr>
+<th>Package</th><th>Version</th><th>Severity</th><th>CVSS</th>
+<th>Sources</th><th>IDs</th><th>Description</th>
+</tr>
+{vuln_rows}
+</table>
+
+<h2>Licenses</h2>
+<table>
+<tr>
+<th>Package</th><th>Version</th><th>SPDX</th><th>Risk</th>
+</tr>
+{license_rows}
+</table>
+
+</body>
+</html>
+"""

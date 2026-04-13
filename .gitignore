@@ -1,0 +1,18 @@
+# venv
+.venv/
+venv/
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# caches/artifacts
+.pytest_cache/
+pymlsec-out/
+.cache/
+

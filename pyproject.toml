@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pymlsec"
+version = "0.1.0"
+description = "Dependency, vulnerability and license auditing tool for ML model deployment"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "pymlsec contributors"}]
+license = {text = "MIT"}
+keywords = ["sbom", "sca", "mlops", "security", "licenses"]
+dependencies = [
+  "requests>=2.31",
+  "packaging>=24.0",
+  "tomli; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+]
+
+[project.scripts]
+pymlsec = "pymlsec.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
