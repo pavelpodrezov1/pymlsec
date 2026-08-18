@@ -135,6 +135,78 @@ def _merge_vulns_for_package(
 
     return findings
 
+def _deduplicate_findings(findings: list[VulnFinding]) -> list[VulnFinding]:
+    """
+    Объединяет записи об одной и той же уязвимости,
+    полученные из разных источников.
+
+    Две записи считаются одинаковой уязвимостью, если:
+    - относятся к одному пакету и версии;
+    - имеют хотя бы один общий идентификатор
+      (CVE, GHSA, OSV/PYSEC, BDU).
+    """
+    merged: list[VulnFinding] = []
+
+    for finding in findings:
+        current = finding
+        remaining: list[VulnFinding] = []
+
+        for existing in merged:
+            same_package = (
+                existing.package.lower() == current.package.lower()
+                and existing.version == current.version
+            )
+
+            same_vulnerability = bool(
+                set(existing.ids) & set(current.ids)
+            )
+
+            if same_package and same_vulnerability:
+                ids = sorted(set(existing.ids) | set(current.ids))
+                sources = sorted(
+                    set(existing.sources) | set(current.sources)
+                )
+                references = sorted(
+                    set(existing.references) | set(current.references)
+                )
+
+                if existing.cvss is None:
+                    cvss = current.cvss
+                elif current.cvss is None:
+                    cvss = existing.cvss
+                else:
+                    cvss = max(existing.cvss, current.cvss)
+
+                if severity_rank(current.severity) > severity_rank(existing.severity):
+                    severity = current.severity
+                else:
+                    severity = existing.severity
+
+                # Оставляем наиболее информативное описание.
+                summaries = [
+                    s
+                    for s in (existing.summary, current.summary)
+                    if s
+                ]
+                summary = max(summaries, key=len) if summaries else ""
+
+                current = VulnFinding(
+                    package=current.package,
+                    version=current.version,
+                    ids=ids,
+                    summary=summary,
+                    severity=severity,
+                    cvss=cvss,
+                    sources=sources,
+                    references=references,
+                )
+            else:
+                remaining.append(existing)
+
+        remaining.append(current)
+        merged = remaining
+
+    return merged
 
 def run_scan(cfg: ScanConfig) -> tuple[ScanResult, int]:
     cache = CachePaths(cache_root())
@@ -212,6 +284,8 @@ def run_scan(cfg: ScanConfig) -> tuple[ScanResult, int]:
         if not osv_v:
             continue
         vulns.extend(_merge_vulns_for_package(p, osv_v, gh_advisories, nvd_map, bdu_map))
+    
+    vulns = _deduplicate_findings(vulns)
 
     sbom = build_cyclonedx_sbom(packages, licenses) if cfg.generate_sbom else None
     result = ScanResult(
